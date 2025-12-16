@@ -1,0 +1,16 @@
+{
+  "timestamp_utc": "2025-11-28T20:34:19.638112",
+  "input": ".\\back\\catalogo_clientes_colombia_enriquecido_20251128T023127Z.csv",
+  "output_map": "mapa_colombia_sin_dir.html",
+  "total_registros": 706,
+  "registros_mapeables": 129,
+  "resumen_estados": {
+    "EXITO": 129,
+    "PARCIAL": 0,
+    "NO_ENCONTRADA": 0,
+    "FALLO": 0,
+    "OTROS": 0
+  },
+  "zoom_start": 3,
+  "clustering": true
+}
