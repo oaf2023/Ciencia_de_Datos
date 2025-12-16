@@ -1,0 +1,10 @@
+streamlit
+pandas
+sqlalchemy
+pyodbc
+snowflake-connector-python
+python-dotenv
+openpyxl
+plotly
+wordcloud
+matplotlib
