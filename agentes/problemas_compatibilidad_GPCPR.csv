@@ -1,0 +1,85 @@
+tabla,columna,tipo_dato_sqlserver,es_nullable,problema,severidad
+AF40109,FLDPCTUR,IMAGE,False,Tipo IMAGE no soportado - usar VARBINARY,MEDIO
+CBABR06,Formula,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+CBABR08,Formula,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+CBEU1011,Formula,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+CBEU1013,Formula,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+CBEU1022,CB_Imported_Linetext,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+CDR,NOMBRE                   ,"NVARCHAR(255) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",True,Nombre de columna con caracteres especiales - usar comillas en Snowflake,MEDIO
+CDR,EAN ,"NVARCHAR(255) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",True,Nombre de columna con caracteres especiales - usar comillas en Snowflake,MEDIO
+CLINICAL,Código de barras,"NVARCHAR(255) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",True,Nombre de columna con caracteres especiales - usar comillas en Snowflake,MEDIO
+CLINICAL,Número de artículo,FLOAT,True,Nombre de columna con caracteres especiales - usar comillas en Snowflake,MEDIO
+CLINICAL,Descripción del artículo,"NVARCHAR(255) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",True,Nombre de columna con caracteres especiales - usar comillas en Snowflake,MEDIO
+CLINICAL,Proveedor predeterminado,"NVARCHAR(255) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",True,Nombre de columna con caracteres especiales - usar comillas en Snowflake,MEDIO
+INFO,Razón Social,"NVARCHAR(255) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",True,Nombre de columna con caracteres especiales - usar comillas en Snowflake,MEDIO
+INFO,Cód# Cliente,"NVARCHAR(255) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",True,Nombre de columna con caracteres especiales - usar comillas en Snowflake,MEDIO
+INFO,Cod# Direccion,"NVARCHAR(255) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",True,Nombre de columna con caracteres especiales - usar comillas en Snowflake,MEDIO
+IVC10100,CMMTTEXT,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+IVC10103,CMMTTEXT,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+IVC30101,CMMTTEXT,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+KP,cod kp,FLOAT,True,Nombre de columna con caracteres especiales - usar comillas en Snowflake,MEDIO
+KPI,Codigo KP,FLOAT,True,Nombre de columna con caracteres especiales - usar comillas en Snowflake,MEDIO
+KPI,Descrpción Producto KP,"NVARCHAR(255) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",True,Nombre de columna con caracteres especiales - usar comillas en Snowflake,MEDIO
+KPI,Descripción Boleta,"NVARCHAR(255) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",True,Nombre de columna con caracteres especiales - usar comillas en Snowflake,MEDIO
+KPI,barra EAN,FLOAT,True,Nombre de columna con caracteres especiales - usar comillas en Snowflake,MEDIO
+MN010000,NOTETEXT_I,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+NAZER,Número de artículo,"NVARCHAR(255) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",True,Nombre de columna con caracteres especiales - usar comillas en Snowflake,MEDIO
+NAZER,Descripción del artículo,"NVARCHAR(255) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",True,Nombre de columna con caracteres especiales - usar comillas en Snowflake,MEDIO
+NEGA,Etiquetas de fila,"NVARCHAR(255) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",True,Nombre de columna con caracteres especiales - usar comillas en Snowflake,MEDIO
+NEGA,Suma de GNM,FLOAT,True,Nombre de columna con caracteres especiales - usar comillas en Snowflake,MEDIO
+NEGA,Suma de KP,FLOAT,True,Nombre de columna con caracteres especiales - usar comillas en Snowflake,MEDIO
+NEGA,AJUSTE NEGATIVO,FLOAT,True,Nombre de columna con caracteres especiales - usar comillas en Snowflake,MEDIO
+PM10300,AMTINWDS,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+POP10150,CMMTTEXT,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+POP10550,CMMTTEXT,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+POP40900,DocDelivEmailBodyText,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+POP40900,DocDelivFaxCoverPgText,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+POSI,Etiquetas de fila,"NVARCHAR(255) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",True,Nombre de columna con caracteres especiales - usar comillas en Snowflake,MEDIO
+POSI,Suma de GNM,FLOAT,True,Nombre de columna con caracteres especiales - usar comillas en Snowflake,MEDIO
+POSI,Suma de KP,FLOAT,True,Nombre de columna con caracteres especiales - usar comillas en Snowflake,MEDIO
+POSI,AJUSTE POSITIVO,FLOAT,True,Nombre de columna con caracteres especiales - usar comillas en Snowflake,MEDIO
+POSITIVO2,Etiquetas de fila,"NVARCHAR(255) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",True,Nombre de columna con caracteres especiales - usar comillas en Snowflake,MEDIO
+POSITIVO2,Suma de GNM,FLOAT,True,Nombre de columna con caracteres especiales - usar comillas en Snowflake,MEDIO
+POSITIVO2,Suma de KP,FLOAT,True,Nombre de columna con caracteres especiales - usar comillas en Snowflake,MEDIO
+POSITIVO2,AJUSTE POSITIVO,FLOAT,True,Nombre de columna con caracteres especiales - usar comillas en Snowflake,MEDIO
+SOP10106,CMMTTEXT,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+SOP10111,PICKINGINSTRUCTION,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+SOP10202,CMMTTEXT,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+SVC07510,TXTFIELD,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+SVC07511,TXTFIELD,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+SY00700,TXTFIELD,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+SY01200,INETINFO,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+SY01200,EmailToAddress,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+SY01200,EmailCcAddress,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+SY01200,EmailBccAddress,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+SY03900,TXTFIELD,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+SY04200,CMMTTEXT,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+SY04901,EmailReplyToAddress,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+SY04901,EmailMessageBody,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+SY04902,EmailReplyToAddress,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+SY04910,EmailToAddress,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+SY04910,EmailCcAddress,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+SY04910,EmailBccAddress,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+SY04910,EmailBody,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+SY04910,EmailReplyToAddress,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+SY04911,EmailToAddress,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+SY04911,EmailCcAddress,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+SY04911,EmailBccAddress,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+SY04911,EmailReplyToAddress,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+SY04911,EmailBody,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+SY04915,EmailReplyToAddress,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+SY04915,EmailToAddress,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+SY04915,EmailCcAddress,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+SY04915,EmailBccAddress,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+SY04915,EmailBody,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+SY04950,EmailToAddress,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+SY04950,EmailCcAddress,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+SY04950,EmailBccAddress,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+SY04951,EmailMessageBody,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+SY70600,Named_Printers,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+UPR10208,AMTINWDS,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+UPR40301,TXTFIELD,"TEXT(16) COLLATE ""SQL_LATIN1_GENERAL_CP1_CI_AS""",False,Usar VARCHAR en lugar de TEXT,MEDIO
+WorkflowHistory,WorkflowHistory,NTEXT,False,Usar VARCHAR en lugar de TEXT,MEDIO
+WorkflowHistory,WorkflowHistory,NTEXT,False,Usar VARCHAR en lugar de NTEXT,MEDIO
+WorkflowTrackingHistory,WorkflowTrackingHistory,NTEXT,False,Usar VARCHAR en lugar de TEXT,MEDIO
+WorkflowTrackingHistory,WorkflowTrackingHistory,NTEXT,False,Usar VARCHAR en lugar de NTEXT,MEDIO

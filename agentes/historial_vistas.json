@@ -1,0 +1,10 @@
+[
+    {
+        "timestamp": "2025-11-03T15:32:41.501228",
+        "nombre_vista": "VW_ventas_mensuales_de_chile_a_o_2024_y_a_o_2025",
+        "descripcion": "ventas mensuales de chile año 2024 y año 2025",
+        "sql": "CREATE OR ALTER VIEW dbo.VW_ventas_mensuales_de_chile_a_o_2024_y_a_o_2025 AS\nSELECT\n    v.Fecha,\n    c.Nombre AS Cliente,\n    p.Nombre AS Producto,\n    v.Cantidad,\n    v.PrecioUnitario,\n    v.Cantidad * v.PrecioUnitario AS TotalLinea\nFROM Ventas v\nJOIN Clientes c ON v.ClienteID = c.ID\nJOIN Productos p ON v.ProductoID = p.ID\n WHERE c.Pais = 'Chile';",
+        "exito": false,
+        "error": "('42000', \"[42000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Incorrect syntax near the keyword 'OR'. (156) (SQLExecDirectW); [42000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]'ALTER VIEW' must be the first statement in a query batch. (111)\")"
+    }
+]

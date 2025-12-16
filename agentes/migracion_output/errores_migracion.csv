@@ -1,0 +1,6 @@
+tabla,error
+PROCESO_PRINCIPAL,"InterfaceError: ('28000', ""[28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Login failed for user 'rdgp'. (18456) (SQLDriverConnect); [28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Login failed for user 'rdgp'. (18456)"")"
+PROCESO_PRINCIPAL,SystemError: <class 'pyodbc.Error'> returned a result with an exception set
+PROCESO_PRINCIPAL,SystemError: <class 'pyodbc.Error'> returned a result with an exception set
+PROCESO_PRINCIPAL,"OperationalError: (pyodbc.OperationalError) ('08001', '[08001] [Microsoft][ODBC Driver 11 for SQL Server]SQL Server Network Interfaces: Error Locating Server/Instance Specified [xFFFFFFFF].  (-1) (SQLDriverConnect); [08001] [Microsoft][ODBC Driver 11 for SQL Server]Login timeout expired (0); [08001] [Microsoft][ODBC Driver 11 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. (-1)')
+(Background on this error at: https://sqlalche.me/e/20/e3q8)"
