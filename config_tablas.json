@@ -1,0 +1,105 @@
+{
+  "tablas": [
+    {
+      "nombre": "facGC_VtClienteProducto",
+      "descripcion": "Facturación de ventas por cliente y producto",
+      "paises": ["Chile", "Peru", "Uruguay", "Argentina"],
+      "columnas_clave": ["Fecha", "Cliente", "Producto"],
+      "columnas_float": ["Monto", "Cantidad", "Precio"],
+      "ventana_dias": 90,
+      "campo_fecha": "Fecha",
+      "campo_pais": "Pais",
+      "buscar_diferencias": 1,
+      "incluir_nombre_en_hash": true
+    },
+    {
+      "nombre": "movGC_vtDocumentoVtaCab",
+      "descripcion": "Cabecera de documentos de venta",
+      "paises": ["Chile", "Peru", "Uruguay", "Argentina"],
+      "columnas_clave": ["Fecha", "NumeroDocumento"],
+      "columnas_float": ["MontoTotal", "MontoNeto", "IVA"],
+      "ventana_dias": 90,
+      "campo_fecha": "FechaEmision",
+      "campo_pais": "CodigoPais",
+      "buscar_diferencias": 1,
+      "incluir_nombre_en_hash": false
+    },
+    {
+      "nombre": "movGC_VtDocumentoVtaPrecioDet",
+      "descripcion": "Detalle de precios de documentos de venta",
+      "paises": ["Chile", "Peru", "Uruguay", "Argentina"],
+      "columnas_clave": ["Fecha", "NumeroDocumento", "Linea"],
+      "columnas_float": ["Precio", "Cantidad", "Descuento", "Total"],
+      "ventana_dias": 90,
+      "campo_fecha": "FechaEmision",
+      "campo_pais": "CodigoPais",
+      "buscar_diferencias": 0,
+      "incluir_nombre_en_hash": false
+    },
+    {
+      "nombre": "Base_Sellin_Fcst_Chile",
+      "descripcion": "Base Sellin Fcst Chile (prueba hash con nombre de archivo)",
+      "archivo": "C:/Ciencia de Datos/Facturacion_por_paises/Base Sellin Fcst Chile.csv",
+      "paises": ["Chile"],
+      "columnas_clave": ["DESTINO", "REGION", "PAIS", "BU", "MARCA", "AGRUPACION_PAUTA", "EAN", "MES", "ANIO"],
+      "columnas_float": ["CANTIDAD"],
+      "ventana_dias": 365,
+      "campo_fecha": "MES",
+      "campo_pais": "PAIS",
+      "buscar_diferencias": 1,
+      "incluir_nombre_en_hash": false
+    },
+    {
+      "nombre": "Reporte_Unico_Ventas_Sellin_20251210",
+      "descripcion": "Reporte Único de Ventas Sellin Chile 2025-12-10 (prueba hash con nombre de archivo)",
+      "archivo": "C:/Ciencia de Datos/otros_datos/CHILE/📈_Reporte_Único_de_Ventas_Sellin_20251210_161619.csv",
+      "paises": ["Chile"],
+      "columnas_clave": ["Rebate", "Estado del documento", "Tipo", "Concepto", "Codigo", "Marca", "EAN", "Código de producto", "Nombre de producto", "Fecha del documento", "Número de cliente"],
+      "columnas_float": ["Cantidad", "Precio Total Orig", "Precio Total Func", "Costo Total"],
+      "ventana_dias": 365,
+      "campo_fecha": "Fecha del documento",
+      "campo_pais": "PAIS",
+      "buscar_diferencias": 1,
+      "incluir_nombre_en_hash": true
+    },
+    {
+      "nombre": "📊_Reporte_Único_de_Ventas_20251216_154419",
+      "descripcion": "Reporte Único de Ventas Sellin Chile 2025-12-10 (prueba hash con nombre de archivo)",
+      "archivo": "C:/Ciencia de Datos/otros_datos/CHILE/📈_Reporte_Único_de_Ventas_Sellin_20251216_154419.csv",
+      "paises": ["Chile"],
+      "columnas_clave": ["Rebate", "Estado del documento", "Tipo", "Concepto", "Codigo", "Marca", "EAN", "Código de producto", "Nombre de producto", "Fecha del documento", "Número de cliente"],
+      "columnas_float": ["Cantidad", "Precio Total Orig", "Precio Total Func", "Costo Total"],
+      "ventana_dias": 365,
+      "campo_fecha": "Fecha del documento",
+      "campo_pais": "PAIS",
+      "buscar_diferencias": 1,
+      "incluir_nombre_en_hash": true
+    }
+  ],
+  "configuracion_global": {
+    "base_dir": "C:/Ciencia de Datos/hashados",
+    "decimales_float": 2,
+    "encoding": "utf-8",
+    "backup_automatico": true,
+    "dias_retencion_diferencias": 30,
+    "buscar_diferencias_default": 1
+  },
+  "notificaciones": {
+    "email_enabled": false,
+    "smtp_server": "smtp.gmail.com",
+    "smtp_port": 587,
+    "smtp_user": "tu_email@gmail.com",
+    "smtp_password": "tu_password_app",
+    "destinatarios": [
+      "admin@empresa.com",
+      "dataops@empresa.com"
+    ],
+    "asunto_plantilla": "[ALERTA HASH] Modificación detectada: {tabla} - {pais}"
+  },
+  "dashboard": {
+    "enabled": false,
+    "puerto": 8501,
+    "dias_alertas_default": 7,
+    "auto_refresh_segundos": 300
+  }
+}
