@@ -1,0 +1,16 @@
+{
+  "timestamp_utc": "2025-11-28T22:10:19.066633+00:00",
+  "input": ".\\back\\catalogo_clientes_peru_enriquecido.csv",
+  "output_map": "mapa_peru_wd.html",
+  "total_registros": 207,
+  "registros_mapeables": 14,
+  "resumen_estados": {
+    "EXITO": 14,
+    "PARCIAL": 0,
+    "NO_ENCONTRADA": 0,
+    "FALLO": 0,
+    "OTROS": 0
+  },
+  "zoom_start": 4,
+  "clustering": true
+}
