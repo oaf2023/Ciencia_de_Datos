@@ -1,0 +1,4 @@
+NumeroCliente,RazonSocial,Direccion,Ciudad,FechaCreacion,MontoCredito
+C001,Empresa ABC S.A.,Av Principal 123,Lima,2023-01-01,50000.00
+C002,Comercial XYZ Ltda,Calle Secundaria 456,Arequipa,2023-02-15,30000.00
+C003,Distribuidora 123,Jr Los Pinos 789,Cusco,2023-03-20,75000.00

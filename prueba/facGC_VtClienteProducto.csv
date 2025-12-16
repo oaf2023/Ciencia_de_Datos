@@ -1,0 +1,6 @@
+codigo,nombre,fecha,precio,cantidad,activo
+001,Cliente A,2024-01-15,1500.50,10,true
+002,Cliente B,2024-02-20,2300.75,5,false
+003,Cliente C,2024-03-10,890.00,15,true
+004,Cliente D,2024-04-05,4567.25,8,true
+005,Cliente E,2024-05-12,1234.99,12,false
