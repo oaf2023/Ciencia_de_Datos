@@ -1,0 +1,61 @@
+================================================================================
+RESUMEN EJECUTIVO - ANÁLISIS CLIENTES ERP
+================================================================================
+Fecha de generación: 2025-11-28 17:27:28 UTC
+Archivo de datos: analisis_clientes_erp_20251128T172728Z.csv
+================================================================================
+
+CHILE
+--------------------------------------------------------------------------------
+  Clientes en catálogo que compraron: 919
+  Clientes NO en catálogo que compraron: 0
+  Facturación (en catálogo): $164,245,796,381.00
+  Facturación (no en catálogo): $0.00
+  Total clientes nuevos (primera compra): 58
+    - Nuevos en catálogo: 58
+    - Nuevos NO en catálogo: 0
+  Meses analizados: 32
+
+COLOMBIA
+--------------------------------------------------------------------------------
+  Clientes en catálogo que compraron: 3,229
+  Clientes NO en catálogo que compraron: 0
+  Facturación (en catálogo): $1,419,104,590,867.00
+  Facturación (no en catálogo): $0.00
+  Total clientes nuevos (primera compra): 183
+    - Nuevos en catálogo: 183
+    - Nuevos NO en catálogo: 0
+  Meses analizados: 32
+
+ECUADOR
+--------------------------------------------------------------------------------
+  Clientes en catálogo que compraron: 932
+  Clientes NO en catálogo que compraron: 0
+  Facturación (en catálogo): $67,599,220.00
+  Facturación (no en catálogo): $0.00
+  Total clientes nuevos (primera compra): 66
+    - Nuevos en catálogo: 66
+    - Nuevos NO en catálogo: 0
+  Meses analizados: 32
+
+PERU
+--------------------------------------------------------------------------------
+  Clientes en catálogo que compraron: 1,248
+  Clientes NO en catálogo que compraron: 0
+  Facturación (en catálogo): $534,847,994.00
+  Facturación (no en catálogo): $0.00
+  Total clientes nuevos (primera compra): 83
+    - Nuevos en catálogo: 83
+    - Nuevos NO en catálogo: 0
+  Meses analizados: 32
+
+================================================================================
+TOTALES GENERALES
+================================================================================
+  Total registros: 128
+  Clientes en catálogo (todos los países): 6,328
+  Clientes NO en catálogo (todos los países): 0
+  Facturación total (en catálogo): $1,583,952,834,462.00
+  Facturación total (no en catálogo): $0.00
+  Clientes nuevos totales: 390
+================================================================================
