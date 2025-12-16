@@ -1,0 +1,243 @@
+fecha,CLP_a_USD,CLP_a_MXN,1000_CLP_a_USD,1000_CLP_a_MXN
+2024-10-01,"Ticker
+USDCLP=X    0.001114
+Name: 2024-10-01 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-01 00:00:00, dtype: float64","Ticker
+USDCLP=X    1.114318
+Name: 2024-10-01 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-01 00:00:00, dtype: float64"
+2024-10-02,"Ticker
+USDCLP=X    0.001107
+Name: 2024-10-02 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-02 00:00:00, dtype: float64","Ticker
+USDCLP=X    1.106525
+Name: 2024-10-02 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-02 00:00:00, dtype: float64"
+2024-10-03,"Ticker
+USDCLP=X    0.001097
+Name: 2024-10-03 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-03 00:00:00, dtype: float64","Ticker
+USDCLP=X    1.09749
+Name: 2024-10-03 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-03 00:00:00, dtype: float64"
+2024-10-04,"Ticker
+USDCLP=X    0.001086
+Name: 2024-10-04 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-04 00:00:00, dtype: float64","Ticker
+USDCLP=X    1.086496
+Name: 2024-10-04 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-04 00:00:00, dtype: float64"
+2024-10-07,"Ticker
+USDCLP=X    0.001082
+Name: 2024-10-07 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-07 00:00:00, dtype: float64","Ticker
+USDCLP=X    1.082427
+Name: 2024-10-07 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-07 00:00:00, dtype: float64"
+2024-10-08,"Ticker
+USDCLP=X    0.00108
+Name: 2024-10-08 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-08 00:00:00, dtype: float64","Ticker
+USDCLP=X    1.080065
+Name: 2024-10-08 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-08 00:00:00, dtype: float64"
+2024-10-09,"Ticker
+USDCLP=X    0.001072
+Name: 2024-10-09 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-09 00:00:00, dtype: float64","Ticker
+USDCLP=X    1.071593
+Name: 2024-10-09 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-09 00:00:00, dtype: float64"
+2024-10-10,"Ticker
+USDCLP=X    0.001072
+Name: 2024-10-10 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-10 00:00:00, dtype: float64","Ticker
+USDCLP=X    1.072041
+Name: 2024-10-10 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-10 00:00:00, dtype: float64"
+2024-10-11,"Ticker
+USDCLP=X    0.001076
+Name: 2024-10-11 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-11 00:00:00, dtype: float64","Ticker
+USDCLP=X    1.075743
+Name: 2024-10-11 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-11 00:00:00, dtype: float64"
+2024-10-14,"Ticker
+USDCLP=X    0.001076
+Name: 2024-10-14 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-14 00:00:00, dtype: float64","Ticker
+USDCLP=X    1.075546
+Name: 2024-10-14 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-14 00:00:00, dtype: float64"
+2024-10-15,"Ticker
+USDCLP=X    0.00108
+Name: 2024-10-15 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-15 00:00:00, dtype: float64","Ticker
+USDCLP=X    1.079552
+Name: 2024-10-15 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-15 00:00:00, dtype: float64"
+2024-10-16,"Ticker
+USDCLP=X    0.001064
+Name: 2024-10-16 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-16 00:00:00, dtype: float64","Ticker
+USDCLP=X    1.064407
+Name: 2024-10-16 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-16 00:00:00, dtype: float64"
+2024-10-17,"Ticker
+USDCLP=X    0.001067
+Name: 2024-10-17 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-17 00:00:00, dtype: float64","Ticker
+USDCLP=X    1.067088
+Name: 2024-10-17 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-17 00:00:00, dtype: float64"
+2024-10-18,"Ticker
+USDCLP=X    0.001057
+Name: 2024-10-18 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-18 00:00:00, dtype: float64","Ticker
+USDCLP=X    1.057183
+Name: 2024-10-18 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-18 00:00:00, dtype: float64"
+2024-10-21,"Ticker
+USDCLP=X    0.001074
+Name: 2024-10-21 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-21 00:00:00, dtype: float64","Ticker
+USDCLP=X    1.074392
+Name: 2024-10-21 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-21 00:00:00, dtype: float64"
+2024-10-22,"Ticker
+USDCLP=X    0.001051
+Name: 2024-10-22 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-22 00:00:00, dtype: float64","Ticker
+USDCLP=X    1.050696
+Name: 2024-10-22 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-22 00:00:00, dtype: float64"
+2024-10-23,"Ticker
+USDCLP=X    0.001054
+Name: 2024-10-23 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-23 00:00:00, dtype: float64","Ticker
+USDCLP=X    1.054241
+Name: 2024-10-23 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-23 00:00:00, dtype: float64"
+2024-10-24,"Ticker
+USDCLP=X    0.001058
+Name: 2024-10-24 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-24 00:00:00, dtype: float64","Ticker
+USDCLP=X    1.058391
+Name: 2024-10-24 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-24 00:00:00, dtype: float64"
+2024-10-25,"Ticker
+USDCLP=X    0.001057
+Name: 2024-10-25 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-25 00:00:00, dtype: float64","Ticker
+USDCLP=X    1.056569
+Name: 2024-10-25 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-25 00:00:00, dtype: float64"
+2024-10-28,"Ticker
+USDCLP=X    0.001069
+Name: 2024-10-28 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-28 00:00:00, dtype: float64","Ticker
+USDCLP=X    1.068697
+Name: 2024-10-28 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-28 00:00:00, dtype: float64"
+2024-10-29,"Ticker
+USDCLP=X    0.001057
+Name: 2024-10-29 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-29 00:00:00, dtype: float64","Ticker
+USDCLP=X    1.056591
+Name: 2024-10-29 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-29 00:00:00, dtype: float64"
+2024-10-30,"Ticker
+USDCLP=X    0.001046
+Name: 2024-10-30 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-30 00:00:00, dtype: float64","Ticker
+USDCLP=X    1.046299
+Name: 2024-10-30 00:00:00, dtype: float64","Ticker
+USDCLP=X   NaN
+USDMXN=X   NaN
+Name: 2024-10-30 00:00:00, dtype: float64"
