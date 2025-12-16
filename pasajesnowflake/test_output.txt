@@ -1,0 +1,14 @@
+================================================================================
+PRUEBA DE NORMALIZACIËN DE NOMBRES DE CAMPOS
+================================================================================
+
+Reglas aplicadas:
+  - May·sculas
+Traceback (most recent call last):
+  File "C:\Ciencia de Datos\pasajesnowflake\test_normalizacion_campos.py", line 94, in <module>
+    print("  - Acentos eliminados (ß\u2192a, Ú\u2192e, Ý\u2192i, ¾\u2192o, ·\u2192u)")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 25: character maps to <undefined>
