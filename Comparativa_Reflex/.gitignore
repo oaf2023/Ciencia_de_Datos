@@ -1,0 +1,27 @@
+*.py[cod]
+*.db
+.web
+assets/external/
+.states
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Reflex
+.web/
+reflex.db
+
+# Environment
+.env
+
+# Logs
+logs/
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
