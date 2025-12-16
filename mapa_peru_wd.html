@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_e881cd4f0b58de29c639dc46e05130d4 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.css"/>
+</head>
+<body>
+    
+    
+        <div style="position: fixed; 
+                    bottom: 50px; right: 10px; width: 220px; height: auto; 
+                    background-color: white; z-index:9999; font-size:12px;
+                    border:2px solid grey; border-radius: 5px; padding: 10px;
+                    box-shadow: 0 0 15px rgba(0,0,0,0.2);">
+        <h4 style="margin: 0 0 10px 0; text-align: center; font-size: 14px;">Leyenda</h4>
+        <p style="margin: 5px 0;"><i class="fa fa-map-marker" style="color:green"></i> <b>Verde:</b> Geocodificación exitosa</p>
+        <p style="margin: 5px 0;"><i class="fa fa-map-marker" style="color:orange"></i> <b>Naranja:</b> Geocodificación parcial</p>
+        <p style="margin: 5px 0;"><i class="fa fa-map-marker" style="color:gray"></i> <b>Gris:</b> No encontrado</p>
+        <p style="margin: 5px 0;"><i class="fa fa-map-marker" style="color:red"></i> <b>Rojo:</b> Cliente suspendido</p>
+        <p style="margin: 5px 0;"><i class="fa fa-circle" style="color:blue"></i> <b>Azul:</b> Agregación por país</p>
+        </div>
+        
+    
+        <div style="position: fixed; 
+                    top: 10px; right: 10px; width: 200px; 
+                    background-color: rgba(255, 255, 255, 0.95); z-index:9999; font-size:12px;
+                    border:2px solid #3498db; border-radius: 5px; padding: 10px;
+                    box-shadow: 0 0 15px rgba(0,0,0,0.2);">
+        <h4 style="margin: 0 0 10px 0; color: #3498db; text-align: center; font-size: 14px;">📊 Resumen</h4>
+        <p style="margin: 5px 0;"><b>Total registros:</b> 207</p>
+        <p style="margin: 5px 0;"><b>Mapeables:</b> 14</p>
+        <p style="margin: 5px 0;"><b>EXITO:</b> <span style="color:green">14</span></p>
+        <p style="margin: 5px 0;"><b>PARCIAL:</b> <span style="color:orange">0</span></p>
+        <p style="margin: 5px 0;"><b>NO ENCONTRADA:</b> <span style="color:gray">0</span></p>
+        <p style="margin: 5px 0; border-top: 1px solid #ddd; padding-top: 5px;"><b>Facturación total:</b><br>$37,008,818,783,239.79</p>
+        </div>
+        
+    
+            <div class="folium-map" id="map_e881cd4f0b58de29c639dc46e05130d4" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_e881cd4f0b58de29c639dc46e05130d4 = L.map(
+                "map_e881cd4f0b58de29c639dc46e05130d4",
+                {
+                    center: [-10.23756057142857, -76.34522245000001],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 4,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_e881cd4f0b58de29c639dc46e05130d4);
+
+            
+
+        
+    
+            var tile_layer_739b18f10239f2d952b9dcac13eb5f25 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_739b18f10239f2d952b9dcac13eb5f25.addTo(map_e881cd4f0b58de29c639dc46e05130d4);
+        
+    
+            var tile_layer_a5fed10cf66b9bcadecca39f145f2657 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_a5fed10cf66b9bcadecca39f145f2657.addTo(map_e881cd4f0b58de29c639dc46e05130d4);
+        
+    
+            var tile_layer_eee1c5a281aa57ed4e45e7876307191d = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_eee1c5a281aa57ed4e45e7876307191d.addTo(map_e881cd4f0b58de29c639dc46e05130d4);
+        
+    
+            var marker_cluster_2b5ea000b3d7e57ddb6e79c13e13f488 = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var marker_8838af4cdc82888a616f8b97deca8812 = L.marker(
+                [-12.0459808, -77.0305912],
+                {
+}
+            ).addTo(marker_cluster_2b5ea000b3d7e57ddb6e79c13e13f488);
+        
+    
+            var icon_56fc9219625311990ef211d66ab911b4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "remove-circle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_25457a7e4abac740636ce082a8845fca = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_27e5b39908d66c84b36728d20402180d = $(`<div id="html_27e5b39908d66c84b36728d20402180d" style="width: 100.0%; height: 100.0%;"><div style='font-family: Arial, sans-serif; min-width: 250px;'><h4 style='margin: 0 0 10px 0; color: #2c3e50; border-bottom: 2px solid red;'>CAMPOS DELGADO, LUIS AVELINO</h4><table style='width: 100%; font-size: 12px;'><tr><td style='padding: 4px; font-weight: bold;'>ID Cliente:</td><td style='padding: 4px;'>07461671</td></tr><tr><td style='padding: 4px; font-weight: bold;'>Estado:</td><td style='padding: 4px;'><span style='color: red; font-weight: bold;'>Suspendido/Inactivo</span></td></tr><tr><td colspan='2' style='padding: 4px; color: red; font-weight: bold;'>⚠ Inactivo/Suspendido</td></tr><tr><td style='padding: 4px; font-weight: bold;'>Crédito:</td><td style='padding: 4px;'>SOL 0.0</td></tr><tr><td colspan='2' style='padding-top:8px; border-top:1px solid #ddd'><b>Datos Wikidata</b></td></tr><tr><td style='padding:4px;'>PIB:</td><td style='padding:4px; text-align:right;'>242,631,549,613.00</td></tr><tr><td style='padding:4px;'>Año PIB:</td><td style='padding:4px; text-align:right;'>2022.0</td></tr></table></div></div>`)[0];
+                popup_25457a7e4abac740636ce082a8845fca.setContent(html_27e5b39908d66c84b36728d20402180d);
+            
+        
+
+        marker_8838af4cdc82888a616f8b97deca8812.bindPopup(popup_25457a7e4abac740636ce082a8845fca)
+        ;
+
+        
+    
+    
+            marker_8838af4cdc82888a616f8b97deca8812.bindTooltip(
+                `<div>
+                     CAMPOS DELGADO, LUIS AVELINO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_8838af4cdc82888a616f8b97deca8812.setIcon(icon_56fc9219625311990ef211d66ab911b4);
+            
+    
+            var marker_9ba4ac21d38cac57af63b3bb333e334c = L.marker(
+                [-12.0459808, -77.0305912],
+                {
+}
+            ).addTo(marker_cluster_2b5ea000b3d7e57ddb6e79c13e13f488);
+        
+    
+            var icon_246e9a2089aa81ec112be8d5426c8bb8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "remove-circle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_27bba5849b58759f5bd7af4ffe0d9aca = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b4db2b14e05b8052f8185366e9563bc1 = $(`<div id="html_b4db2b14e05b8052f8185366e9563bc1" style="width: 100.0%; height: 100.0%;"><div style='font-family: Arial, sans-serif; min-width: 250px;'><h4 style='margin: 0 0 10px 0; color: #2c3e50; border-bottom: 2px solid red;'>DE LA PEÑA TSCHUDI, JOSE MARIANO</h4><table style='width: 100%; font-size: 12px;'><tr><td style='padding: 4px; font-weight: bold;'>ID Cliente:</td><td style='padding: 4px;'>09339613</td></tr><tr><td style='padding: 4px; font-weight: bold;'>Estado:</td><td style='padding: 4px;'><span style='color: red; font-weight: bold;'>Suspendido/Inactivo</span></td></tr><tr><td colspan='2' style='padding: 4px; color: red; font-weight: bold;'>⚠ Inactivo/Suspendido</td></tr><tr><td style='padding: 4px; font-weight: bold;'>Crédito:</td><td style='padding: 4px;'>SOL 0.0</td></tr><tr><td colspan='2' style='padding-top:8px; border-top:1px solid #ddd'><b>Datos Wikidata</b></td></tr><tr><td style='padding:4px;'>PIB:</td><td style='padding:4px; text-align:right;'>242,631,549,613.00</td></tr><tr><td style='padding:4px;'>Año PIB:</td><td style='padding:4px; text-align:right;'>2022.0</td></tr></table></div></div>`)[0];
+                popup_27bba5849b58759f5bd7af4ffe0d9aca.setContent(html_b4db2b14e05b8052f8185366e9563bc1);
+            
+        
+
+        marker_9ba4ac21d38cac57af63b3bb333e334c.bindPopup(popup_27bba5849b58759f5bd7af4ffe0d9aca)
+        ;
+
+        
+    
+    
+            marker_9ba4ac21d38cac57af63b3bb333e334c.bindTooltip(
+                `<div>
+                     DE LA PEÑA TSCHUDI, JOSE MARIANO
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9ba4ac21d38cac57af63b3bb333e334c.setIcon(icon_246e9a2089aa81ec112be8d5426c8bb8);
+            
+    
+            var marker_3db56f9f109d9b802101c8d6067aec01 = L.marker(
+                [-12.0459808, -77.0305912],
+                {
+}
+            ).addTo(marker_cluster_2b5ea000b3d7e57ddb6e79c13e13f488);
+        
+    
+            var icon_53611c08756dbca9410da25abf9c221c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "remove-circle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_671de7d7320fed79a5c97981cdff3a57 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a008308f2af31eb060c71a91018b699a = $(`<div id="html_a008308f2af31eb060c71a91018b699a" style="width: 100.0%; height: 100.0%;"><div style='font-family: Arial, sans-serif; min-width: 250px;'><h4 style='margin: 0 0 10px 0; color: #2c3e50; border-bottom: 2px solid red;'>HANEDA TOKASHIKI, JIN</h4><table style='width: 100%; font-size: 12px;'><tr><td style='padding: 4px; font-weight: bold;'>ID Cliente:</td><td style='padding: 4px;'>09342490</td></tr><tr><td style='padding: 4px; font-weight: bold;'>Estado:</td><td style='padding: 4px;'><span style='color: red; font-weight: bold;'>Suspendido/Inactivo</span></td></tr><tr><td colspan='2' style='padding: 4px; color: red; font-weight: bold;'>⚠ Inactivo/Suspendido</td></tr><tr><td style='padding: 4px; font-weight: bold;'>Crédito:</td><td style='padding: 4px;'>SOL 0.0</td></tr><tr><td colspan='2' style='padding-top:8px; border-top:1px solid #ddd'><b>Datos Wikidata</b></td></tr><tr><td style='padding:4px;'>PIB:</td><td style='padding:4px; text-align:right;'>242,631,549,613.00</td></tr><tr><td style='padding:4px;'>Año PIB:</td><td style='padding:4px; text-align:right;'>2022.0</td></tr></table></div></div>`)[0];
+                popup_671de7d7320fed79a5c97981cdff3a57.setContent(html_a008308f2af31eb060c71a91018b699a);
+            
+        
+
+        marker_3db56f9f109d9b802101c8d6067aec01.bindPopup(popup_671de7d7320fed79a5c97981cdff3a57)
+        ;
+
+        
+    
+    
+            marker_3db56f9f109d9b802101c8d6067aec01.bindTooltip(
+                `<div>
+                     HANEDA TOKASHIKI, JIN
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3db56f9f109d9b802101c8d6067aec01.setIcon(icon_53611c08756dbca9410da25abf9c221c);
+            
+    
+            var marker_39fad552c1c631589a9ccea41f7d6a22 = L.marker(
+                [-12.0459808, -77.0305912],
+                {
+}
+            ).addTo(marker_cluster_2b5ea000b3d7e57ddb6e79c13e13f488);
+        
+    
+            var icon_2f3f84cc03585854bcd73b55d2d75c60 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "remove-circle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6150ee608d475161aff79afba8ab029e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_da629ca664093775628fc1bb7f10b95e = $(`<div id="html_da629ca664093775628fc1bb7f10b95e" style="width: 100.0%; height: 100.0%;"><div style='font-family: Arial, sans-serif; min-width: 250px;'><h4 style='margin: 0 0 10px 0; color: #2c3e50; border-bottom: 2px solid red;'>CACERES BELTRAN, CARLOS</h4><table style='width: 100%; font-size: 12px;'><tr><td style='padding: 4px; font-weight: bold;'>ID Cliente:</td><td style='padding: 4px;'>09536161</td></tr><tr><td style='padding: 4px; font-weight: bold;'>Estado:</td><td style='padding: 4px;'><span style='color: red; font-weight: bold;'>Suspendido/Inactivo</span></td></tr><tr><td colspan='2' style='padding: 4px; color: red; font-weight: bold;'>⚠ Inactivo/Suspendido</td></tr><tr><td style='padding: 4px; font-weight: bold;'>Crédito:</td><td style='padding: 4px;'>SOL 0.0</td></tr><tr><td colspan='2' style='padding-top:8px; border-top:1px solid #ddd'><b>Datos Wikidata</b></td></tr><tr><td style='padding:4px;'>PIB:</td><td style='padding:4px; text-align:right;'>242,631,549,613.00</td></tr><tr><td style='padding:4px;'>Año PIB:</td><td style='padding:4px; text-align:right;'>2022.0</td></tr></table></div></div>`)[0];
+                popup_6150ee608d475161aff79afba8ab029e.setContent(html_da629ca664093775628fc1bb7f10b95e);
+            
+        
+
+        marker_39fad552c1c631589a9ccea41f7d6a22.bindPopup(popup_6150ee608d475161aff79afba8ab029e)
+        ;
+
+        
+    
+    
+            marker_39fad552c1c631589a9ccea41f7d6a22.bindTooltip(
+                `<div>
+                     CACERES BELTRAN, CARLOS
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_39fad552c1c631589a9ccea41f7d6a22.setIcon(icon_2f3f84cc03585854bcd73b55d2d75c60);
+            
+    
+            var marker_84c980fdaa7d8ed9151a0da555207af7 = L.marker(
+                [-2.2895167, -80.0983887],
+                {
+}
+            ).addTo(marker_cluster_2b5ea000b3d7e57ddb6e79c13e13f488);
+        
+    
+            var icon_324039fd91d99fc845c3083109ce0125 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_50826535f2a8c0c50aae7add4cf63af4 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_226e3a53e6f22e48f9122157bbb8e900 = $(`<div id="html_226e3a53e6f22e48f9122157bbb8e900" style="width: 100.0%; height: 100.0%;"><div style='font-family: Arial, sans-serif; min-width: 250px;'><h4 style='margin: 0 0 10px 0; color: #2c3e50; border-bottom: 2px solid green;'>GENOMMALAB ECUADOR S.A.</h4><table style='width: 100%; font-size: 12px;'><tr><td style='padding: 4px; font-weight: bold;'>ID Cliente:</td><td style='padding: 4px;'>0992414499001</td></tr><tr><td style='padding: 4px; font-weight: bold;'>Estado:</td><td style='padding: 4px;'><span style='color: green; font-weight: bold;'>Exitoso</span></td></tr><tr><td style='padding: 4px; font-weight: bold;'>Crédito:</td><td style='padding: 4px;'>USD 0.0</td></tr><tr><td colspan='2' style='padding-top:8px; border-top:1px solid #ddd'><b>Datos Wikidata</b></td></tr><tr><td style='padding:4px;'>PIB:</td><td style='padding:4px; text-align:right;'>115,049,476,000.00</td></tr><tr><td style='padding:4px;'>Año PIB:</td><td style='padding:4px; text-align:right;'>2022.0</td></tr></table></div></div>`)[0];
+                popup_50826535f2a8c0c50aae7add4cf63af4.setContent(html_226e3a53e6f22e48f9122157bbb8e900);
+            
+        
+
+        marker_84c980fdaa7d8ed9151a0da555207af7.bindPopup(popup_50826535f2a8c0c50aae7add4cf63af4)
+        ;
+
+        
+    
+    
+            marker_84c980fdaa7d8ed9151a0da555207af7.bindTooltip(
+                `<div>
+                     GENOMMALAB ECUADOR S.A.
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_84c980fdaa7d8ed9151a0da555207af7.setIcon(icon_324039fd91d99fc845c3083109ce0125);
+            
+    
+            var marker_71e088cfef1cf4100219d97a12a77492 = L.marker(
+                [-17.333333, -61.5],
+                {
+}
+            ).addTo(marker_cluster_2b5ea000b3d7e57ddb6e79c13e13f488);
+        
+    
+            var icon_8d1ec7926a73a6a8f0681f3555980e2a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "remove-circle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_39895a37e563819e96e2d2f279bc09b1 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_809856265066bde9f0268afdce9231b5 = $(`<div id="html_809856265066bde9f0268afdce9231b5" style="width: 100.0%; height: 100.0%;"><div style='font-family: Arial, sans-serif; min-width: 250px;'><h4 style='margin: 0 0 10px 0; color: #2c3e50; border-bottom: 2px solid red;'>QUIMIZA LTDA</h4><table style='width: 100%; font-size: 12px;'><tr><td style='padding: 4px; font-weight: bold;'>ID Cliente:</td><td style='padding: 4px;'>1020345023</td></tr><tr><td style='padding: 4px; font-weight: bold;'>Estado:</td><td style='padding: 4px;'><span style='color: red; font-weight: bold;'>Suspendido/Inactivo</span></td></tr><tr><td colspan='2' style='padding: 4px; color: red; font-weight: bold;'>⚠ Inactivo/Suspendido</td></tr><tr><td style='padding: 4px; font-weight: bold;'>Crédito:</td><td style='padding: 4px;'>USD 3900000.0</td></tr><tr><td colspan='2' style='padding-top:8px; border-top:1px solid #ddd'><b>Datos Wikidata</b></td></tr><tr><td style='padding:4px;'>PIB:</td><td style='padding:4px; text-align:right;'>43,068,885,673.00</td></tr><tr><td style='padding:4px;'>Año PIB:</td><td style='padding:4px; text-align:right;'>2022.0</td></tr></table></div></div>`)[0];
+                popup_39895a37e563819e96e2d2f279bc09b1.setContent(html_809856265066bde9f0268afdce9231b5);
+            
+        
+
+        marker_71e088cfef1cf4100219d97a12a77492.bindPopup(popup_39895a37e563819e96e2d2f279bc09b1)
+        ;
+
+        
+    
+    
+            marker_71e088cfef1cf4100219d97a12a77492.bindTooltip(
+                `<div>
+                     QUIMIZA LTDA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_71e088cfef1cf4100219d97a12a77492.setIcon(icon_8d1ec7926a73a6a8f0681f3555980e2a);
+            
+    
+            var marker_819a6f4b6eb0883be7e3284c62d54f1c = L.marker(
+                [-12.0459808, -77.0305912],
+                {
+}
+            ).addTo(marker_cluster_2b5ea000b3d7e57ddb6e79c13e13f488);
+        
+    
+            var icon_8cc555c34a05d1994698bb895565a3e8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "remove-circle",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_39f1225d89708591fa74f3ff8efc55f5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ac7d85bad6a4f633bac6a5e5a637e242 = $(`<div id="html_ac7d85bad6a4f633bac6a5e5a637e242" style="width: 100.0%; height: 100.0%;"><div style='font-family: Arial, sans-serif; min-width: 250px;'><h4 style='margin: 0 0 10px 0; color: #2c3e50; border-bottom: 2px solid red;'>TOKUMURA TOKUMURA LUIS JAVIER</h4><table style='width: 100%; font-size: 12px;'><tr><td style='padding: 4px; font-weight: bold;'>ID Cliente:</td><td style='padding: 4px;'>10219924</td></tr><tr><td style='padding: 4px; font-weight: bold;'>Estado:</td><td style='padding: 4px;'><span style='color: red; font-weight: bold;'>Suspendido/Inactivo</span></td></tr><tr><td colspan='2' style='padding: 4px; color: red; font-weight: bold;'>⚠ Inactivo/Suspendido</td></tr><tr><td style='padding: 4px; font-weight: bold;'>Crédito:</td><td style='padding: 4px;'>SOL 0.0</td></tr><tr><td colspan='2' style='padding-top:8px; border-top:1px solid #ddd'><b>Datos Wikidata</b></td></tr><tr><td style='padding:4px;'>PIB:</td><td style='padding:4px; text-align:right;'>242,631,549,613.00</td></tr><tr><td style='padding:4px;'>Año PIB:</td><td style='padding:4px; text-align:right;'>2022.0</td></tr></table></div></div>`)[0];
+                popup_39f1225d89708591fa74f3ff8efc55f5.setContent(html_ac7d85bad6a4f633bac6a5e5a637e242);
+            
+        
+
+        marker_819a6f4b6eb0883be7e3284c62d54f1c.bindPopup(popup_39f1225d89708591fa74f3ff8efc55f5)
+        ;
+
+        
+    
+    
+            marker_819a6f4b6eb0883be7e3284c62d54f1c.bindTooltip(
+                `<div>
+                     TOKUMURA TOKUMURA LUIS JAVIER
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_819a6f4b6eb0883be7e3284c62d54f1c.setIcon(icon_8cc555c34a05d1994698bb895565a3e8);
+            
+    
+            var marker_5f86f81ac7bcb58910cb0a97329e25e1 = L.marker(
+                [8.843273, -79.7053673],
+                {
+}
+            ).addTo(marker_cluster_2b5ea000b3d7e57ddb6e79c13e13f488);
+        
+    
+            var icon_2dc34f5f0d65c7cbb5fbdf017f2cfa6c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_bbcec26151271dd7dd2147e928bd5efe = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_63a7e4131a55f0df4f4e67762a29325a = $(`<div id="html_63a7e4131a55f0df4f4e67762a29325a" style="width: 100.0%; height: 100.0%;"><div style='font-family: Arial, sans-serif; min-width: 250px;'><h4 style='margin: 0 0 10px 0; color: #2c3e50; border-bottom: 2px solid green;'>GENOMMA LAB PANAMA S.A.</h4><table style='width: 100%; font-size: 12px;'><tr><td style='padding: 4px; font-weight: bold;'>ID Cliente:</td><td style='padding: 4px;'>15559002622014</td></tr><tr><td style='padding: 4px; font-weight: bold;'>Estado:</td><td style='padding: 4px;'><span style='color: green; font-weight: bold;'>Exitoso</span></td></tr><tr><td style='padding: 4px; font-weight: bold;'>Crédito:</td><td style='padding: 4px;'>USD 0.0</td></tr></table></div></div>`)[0];
+                popup_bbcec26151271dd7dd2147e928bd5efe.setContent(html_63a7e4131a55f0df4f4e67762a29325a);
+            
+        
+
+        marker_5f86f81ac7bcb58910cb0a97329e25e1.bindPopup(popup_bbcec26151271dd7dd2147e928bd5efe)
+        ;
+
+        
+    
+    
+            marker_5f86f81ac7bcb58910cb0a97329e25e1.bindTooltip(
+                `<div>
+                     GENOMMA LAB PANAMA S.A.
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_5f86f81ac7bcb58910cb0a97329e25e1.setIcon(icon_2dc34f5f0d65c7cbb5fbdf017f2cfa6c);
+            
+    
+            var marker_ae64248ca14230088a9f24b65f0a85ff = L.marker(
+                [-12.0459808, -77.0305912],
+                {
+}
+            ).addTo(marker_cluster_2b5ea000b3d7e57ddb6e79c13e13f488);
+        
+    
+            var icon_352ca8d285471d5661028a16ceea05be = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2d3072115d35223a6f075c15ae163b95 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3eea294f18472797f7cbfc5a59e1240a = $(`<div id="html_3eea294f18472797f7cbfc5a59e1240a" style="width: 100.0%; height: 100.0%;"><div style='font-family: Arial, sans-serif; min-width: 250px;'><h4 style='margin: 0 0 10px 0; color: #2c3e50; border-bottom: 2px solid green;'>G.W. YICHANG AND CIA S.A.</h4><table style='width: 100%; font-size: 12px;'><tr><td style='padding: 4px; font-weight: bold;'>ID Cliente:</td><td style='padding: 4px;'>20100030838</td></tr><tr><td style='padding: 4px; font-weight: bold;'>Estado:</td><td style='padding: 4px;'><span style='color: green; font-weight: bold;'>Exitoso</span></td></tr><tr><td style='padding: 4px; font-weight: bold;'>Crédito:</td><td style='padding: 4px;'>SOL 0.0</td></tr><tr><td colspan='2' style='padding-top:8px; border-top:1px solid #ddd'><b>Datos Wikidata</b></td></tr><tr><td style='padding:4px;'>PIB:</td><td style='padding:4px; text-align:right;'>242,631,549,613.00</td></tr><tr><td style='padding:4px;'>Año PIB:</td><td style='padding:4px; text-align:right;'>2022.0</td></tr></table></div></div>`)[0];
+                popup_2d3072115d35223a6f075c15ae163b95.setContent(html_3eea294f18472797f7cbfc5a59e1240a);
+            
+        
+
+        marker_ae64248ca14230088a9f24b65f0a85ff.bindPopup(popup_2d3072115d35223a6f075c15ae163b95)
+        ;
+
+        
+    
+    
+            marker_ae64248ca14230088a9f24b65f0a85ff.bindTooltip(
+                `<div>
+                     G.W. YICHANG AND CIA S.A.
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ae64248ca14230088a9f24b65f0a85ff.setIcon(icon_352ca8d285471d5661028a16ceea05be);
+            
+    
+            var marker_725c48a00d5e564cf6cc94b083425151 = L.marker(
+                [-12.0459808, -77.0305912],
+                {
+}
+            ).addTo(marker_cluster_2b5ea000b3d7e57ddb6e79c13e13f488);
+        
+    
+            var icon_0941c9d45f3b1ad9f748d13ba5ec6da1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_107f7cbda8b891c9e11fb9dd43208b64 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_90ccc439f1d4342dd19879aa4aecd27f = $(`<div id="html_90ccc439f1d4342dd19879aa4aecd27f" style="width: 100.0%; height: 100.0%;"><div style='font-family: Arial, sans-serif; min-width: 250px;'><h4 style='margin: 0 0 10px 0; color: #2c3e50; border-bottom: 2px solid green;'>G.W. YICHANG AND CIA S.A.</h4><table style='width: 100%; font-size: 12px;'><tr><td style='padding: 4px; font-weight: bold;'>ID Cliente:</td><td style='padding: 4px;'>20100030838</td></tr><tr><td style='padding: 4px; font-weight: bold;'>Estado:</td><td style='padding: 4px;'><span style='color: green; font-weight: bold;'>Exitoso</span></td></tr><tr><td style='padding: 4px; font-weight: bold;'>Crédito:</td><td style='padding: 4px;'>SOL 0.0</td></tr><tr><td colspan='2' style='padding-top:8px; border-top:1px solid #ddd'><b>Datos Wikidata</b></td></tr><tr><td style='padding:4px;'>PIB:</td><td style='padding:4px; text-align:right;'>242,631,549,613.00</td></tr><tr><td style='padding:4px;'>Año PIB:</td><td style='padding:4px; text-align:right;'>2022.0</td></tr></table></div></div>`)[0];
+                popup_107f7cbda8b891c9e11fb9dd43208b64.setContent(html_90ccc439f1d4342dd19879aa4aecd27f);
+            
+        
+
+        marker_725c48a00d5e564cf6cc94b083425151.bindPopup(popup_107f7cbda8b891c9e11fb9dd43208b64)
+        ;
+
+        
+    
+    
+            marker_725c48a00d5e564cf6cc94b083425151.bindTooltip(
+                `<div>
+                     G.W. YICHANG AND CIA S.A.
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_725c48a00d5e564cf6cc94b083425151.setIcon(icon_0941c9d45f3b1ad9f748d13ba5ec6da1);
+            
+    
+            var marker_56acb6e24aedd2dc524304c72cd09b4d = L.marker(
+                [-12.0459808, -77.0305912],
+                {
+}
+            ).addTo(marker_cluster_2b5ea000b3d7e57ddb6e79c13e13f488);
+        
+    
+            var icon_f0f1fb36f3e79374385840eb52c30dd2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d4d78ecd752b4ada7abb96b21c0da136 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_5d3ae099836ad570db42e0c0dd117ea8 = $(`<div id="html_5d3ae099836ad570db42e0c0dd117ea8" style="width: 100.0%; height: 100.0%;"><div style='font-family: Arial, sans-serif; min-width: 250px;'><h4 style='margin: 0 0 10px 0; color: #2c3e50; border-bottom: 2px solid green;'>G.W. YICHANG AND CIA S.A.</h4><table style='width: 100%; font-size: 12px;'><tr><td style='padding: 4px; font-weight: bold;'>ID Cliente:</td><td style='padding: 4px;'>20100030838</td></tr><tr><td style='padding: 4px; font-weight: bold;'>Estado:</td><td style='padding: 4px;'><span style='color: green; font-weight: bold;'>Exitoso</span></td></tr><tr><td style='padding: 4px; font-weight: bold;'>Crédito:</td><td style='padding: 4px;'>SOL 0.0</td></tr><tr><td colspan='2' style='padding-top:8px; border-top:1px solid #ddd'><b>Datos Wikidata</b></td></tr><tr><td style='padding:4px;'>PIB:</td><td style='padding:4px; text-align:right;'>242,631,549,613.00</td></tr><tr><td style='padding:4px;'>Año PIB:</td><td style='padding:4px; text-align:right;'>2022.0</td></tr></table></div></div>`)[0];
+                popup_d4d78ecd752b4ada7abb96b21c0da136.setContent(html_5d3ae099836ad570db42e0c0dd117ea8);
+            
+        
+
+        marker_56acb6e24aedd2dc524304c72cd09b4d.bindPopup(popup_d4d78ecd752b4ada7abb96b21c0da136)
+        ;
+
+        
+    
+    
+            marker_56acb6e24aedd2dc524304c72cd09b4d.bindTooltip(
+                `<div>
+                     G.W. YICHANG AND CIA S.A.
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_56acb6e24aedd2dc524304c72cd09b4d.setIcon(icon_f0f1fb36f3e79374385840eb52c30dd2);
+            
+    
+            var marker_80545a4bf29553914b7816374fb0c740 = L.marker(
+                [-12.0459808, -77.0305912],
+                {
+}
+            ).addTo(marker_cluster_2b5ea000b3d7e57ddb6e79c13e13f488);
+        
+    
+            var icon_c5fdcfc9e24ca3cf691abda26287f821 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_edd7b5cd767e26eae70eaeef15b31525 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_fd2012a431389621d4f5f63c026b4f43 = $(`<div id="html_fd2012a431389621d4f5f63c026b4f43" style="width: 100.0%; height: 100.0%;"><div style='font-family: Arial, sans-serif; min-width: 250px;'><h4 style='margin: 0 0 10px 0; color: #2c3e50; border-bottom: 2px solid green;'>PERUFARMA S.A</h4><table style='width: 100%; font-size: 12px;'><tr><td style='padding: 4px; font-weight: bold;'>ID Cliente:</td><td style='padding: 4px;'>20100052050</td></tr><tr><td style='padding: 4px; font-weight: bold;'>Estado:</td><td style='padding: 4px;'><span style='color: green; font-weight: bold;'>Exitoso</span></td></tr><tr><td style='padding: 4px; font-weight: bold;'>Crédito:</td><td style='padding: 4px;'>SOL 0.0</td></tr><tr><td colspan='2' style='padding-top:8px; border-top:1px solid #ddd'><b>Datos Wikidata</b></td></tr><tr><td style='padding:4px;'>PIB:</td><td style='padding:4px; text-align:right;'>242,631,549,613.00</td></tr><tr><td style='padding:4px;'>Año PIB:</td><td style='padding:4px; text-align:right;'>2022.0</td></tr></table></div></div>`)[0];
+                popup_edd7b5cd767e26eae70eaeef15b31525.setContent(html_fd2012a431389621d4f5f63c026b4f43);
+            
+        
+
+        marker_80545a4bf29553914b7816374fb0c740.bindPopup(popup_edd7b5cd767e26eae70eaeef15b31525)
+        ;
+
+        
+    
+    
+            marker_80545a4bf29553914b7816374fb0c740.bindTooltip(
+                `<div>
+                     PERUFARMA S.A
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_80545a4bf29553914b7816374fb0c740.setIcon(icon_c5fdcfc9e24ca3cf691abda26287f821);
+            
+    
+            var marker_06dbf300bcf76e9b2dc9c18022c9b025 = L.marker(
+                [-12.0864633, -77.2234463],
+                {
+}
+            ).addTo(marker_cluster_2b5ea000b3d7e57ddb6e79c13e13f488);
+        
+    
+            var icon_be33d344bfaa30b65bd82e2da6d5aa0a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0593b2c3ace329fa716c20a2af5691ba = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_1f7ec9e187a0647ae230f5351e1526d8 = $(`<div id="html_1f7ec9e187a0647ae230f5351e1526d8" style="width: 100.0%; height: 100.0%;"><div style='font-family: Arial, sans-serif; min-width: 250px;'><h4 style='margin: 0 0 10px 0; color: #2c3e50; border-bottom: 2px solid green;'>ALICORP SAA</h4><table style='width: 100%; font-size: 12px;'><tr><td style='padding: 4px; font-weight: bold;'>ID Cliente:</td><td style='padding: 4px;'>20100055237</td></tr><tr><td style='padding: 4px; font-weight: bold;'>Estado:</td><td style='padding: 4px;'><span style='color: green; font-weight: bold;'>Exitoso</span></td></tr><tr><td style='padding: 4px; font-weight: bold;'>Crédito:</td><td style='padding: 4px;'>SOL 0.0</td></tr><tr><td colspan='2' style='padding-top:8px; border-top:1px solid #ddd'><b>Datos Wikidata</b></td></tr><tr><td style='padding:4px;'>PIB:</td><td style='padding:4px; text-align:right;'>242,631,549,613.00</td></tr><tr><td style='padding:4px;'>Año PIB:</td><td style='padding:4px; text-align:right;'>2022.0</td></tr></table></div></div>`)[0];
+                popup_0593b2c3ace329fa716c20a2af5691ba.setContent(html_1f7ec9e187a0647ae230f5351e1526d8);
+            
+        
+
+        marker_06dbf300bcf76e9b2dc9c18022c9b025.bindPopup(popup_0593b2c3ace329fa716c20a2af5691ba)
+        ;
+
+        
+    
+    
+            marker_06dbf300bcf76e9b2dc9c18022c9b025.bindTooltip(
+                `<div>
+                     ALICORP SAA
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_06dbf300bcf76e9b2dc9c18022c9b025.setIcon(icon_be33d344bfaa30b65bd82e2da6d5aa0a);
+            
+    
+            var marker_3d24f67800f7ad7a5b7cfec8dc9687e4 = L.marker(
+                [-12.0459808, -77.0305912],
+                {
+}
+            ).addTo(marker_cluster_2b5ea000b3d7e57ddb6e79c13e13f488);
+        
+    
+            var icon_ec4cefb566f4e21de44d23f411554b09 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8caf778da93610a8569fd1b32273a0cd = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ffe3500a2a453c2fb16cbf8ad882bee9 = $(`<div id="html_ffe3500a2a453c2fb16cbf8ad882bee9" style="width: 100.0%; height: 100.0%;"><div style='font-family: Arial, sans-serif; min-width: 250px;'><h4 style='margin: 0 0 10px 0; color: #2c3e50; border-bottom: 2px solid green;'>DISTRIBUIDORA CONTINENTAL 6 S.A.</h4><table style='width: 100%; font-size: 12px;'><tr><td style='padding: 4px; font-weight: bold;'>ID Cliente:</td><td style='padding: 4px;'>20100067081</td></tr><tr><td style='padding: 4px; font-weight: bold;'>Estado:</td><td style='padding: 4px;'><span style='color: green; font-weight: bold;'>Exitoso</span></td></tr><tr><td style='padding: 4px; font-weight: bold;'>Crédito:</td><td style='padding: 4px;'>SOL 1300000.0</td></tr><tr><td colspan='2' style='padding-top:8px; border-top:1px solid #ddd'><b>Datos Wikidata</b></td></tr><tr><td style='padding:4px;'>PIB:</td><td style='padding:4px; text-align:right;'>242,631,549,613.00</td></tr><tr><td style='padding:4px;'>Año PIB:</td><td style='padding:4px; text-align:right;'>2022.0</td></tr></table></div></div>`)[0];
+                popup_8caf778da93610a8569fd1b32273a0cd.setContent(html_ffe3500a2a453c2fb16cbf8ad882bee9);
+            
+        
+
+        marker_3d24f67800f7ad7a5b7cfec8dc9687e4.bindPopup(popup_8caf778da93610a8569fd1b32273a0cd)
+        ;
+
+        
+    
+    
+            marker_3d24f67800f7ad7a5b7cfec8dc9687e4.bindTooltip(
+                `<div>
+                     DISTRIBUIDORA CONTINENTAL 6 S.A.
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3d24f67800f7ad7a5b7cfec8dc9687e4.setIcon(icon_ec4cefb566f4e21de44d23f411554b09);
+            
+    
+            marker_cluster_2b5ea000b3d7e57ddb6e79c13e13f488.addTo(map_e881cd4f0b58de29c639dc46e05130d4);
+        
+    
+            var feature_group_a1fb48982b3a4067319f5e094a877562 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_2536b3a935df51472858eabb21c0f976 = L.circleMarker(
+                [-6.8699697, -75.0458515],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.2, "stroke": true, "weight": 3}
+            ).addTo(feature_group_a1fb48982b3a4067319f5e094a877562);
+        
+    
+        var popup_42ae6e804de6ebd2a0d2550cd95edf3d = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_4c52eeef58cf88290d00961360ee7e46 = $(`<div id="html_4c52eeef58cf88290d00961360ee7e46" style="width: 100.0%; height: 100.0%;"><div style='font-family: Arial, sans-serif; min-width: 280px;'><h4 style='margin: 0 0 10px 0; color: #2c3e50; border-bottom: 2px solid blue;'>Perú</h4><table style='width: 100%; font-size: 12px;'><tr><td style='padding: 4px; font-weight: bold;'>Clientes sin ciudad/estado:</td><td style='padding: 4px; text-align: right;'>2</td></tr><tr><td colspan='2' style='padding-top: 8px; border-top: 1px solid #ddd;'><b>Análisis de Compras:</b></td></tr><tr><td style='padding: 4px;'>Clientes que compraron:</td><td style='padding: 4px; text-align: right;'><b>0</b> de 2</td></tr><tr><td style='padding: 4px;'>Total períodos con compra:</td><td style='padding: 4px; text-align: right;'><b>0</b></td></tr></table></div></div>`)[0];
+                popup_42ae6e804de6ebd2a0d2550cd95edf3d.setContent(html_4c52eeef58cf88290d00961360ee7e46);
+            
+        
+
+        circle_marker_2536b3a935df51472858eabb21c0f976.bindPopup(popup_42ae6e804de6ebd2a0d2550cd95edf3d)
+        ;
+
+        
+    
+    
+            circle_marker_2536b3a935df51472858eabb21c0f976.bindTooltip(
+                `<div>
+                     Perú: 2 casos (0 con compras)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_a1fb48982b3a4067319f5e094a877562.addTo(map_e881cd4f0b58de29c639dc46e05130d4);
+        
+    
+            var layer_control_8645a4a278a310b21b894747286f8b15_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_739b18f10239f2d952b9dcac13eb5f25,
+                    "CartoDB Positron" : tile_layer_a5fed10cf66b9bcadecca39f145f2657,
+                    "CartoDB Dark" : tile_layer_eee1c5a281aa57ed4e45e7876307191d,
+                },
+                overlays :  {
+                    "Cl\u00fasteres de clientes" : marker_cluster_2b5ea000b3d7e57ddb6e79c13e13f488,
+                    "Registros sin ciudad/estado por pa\u00eds" : feature_group_a1fb48982b3a4067319f5e094a877562,
+                },
+            };
+            let layer_control_8645a4a278a310b21b894747286f8b15 = L.control.layers(
+                layer_control_8645a4a278a310b21b894747286f8b15_layers.base_layers,
+                layer_control_8645a4a278a310b21b894747286f8b15_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_e881cd4f0b58de29c639dc46e05130d4);
+
+        
+    
+            var tile_layer_9af7cd2f30ecb27aa4e8cfacbe27c0c0 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {"attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors", "detect_retina": false, "max_native_zoom": 19, "max_zoom": 19, "min_zoom": 0, "no_wrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            );
+            var mini_map_8e77faa1571a4b05fbf7f4777fc21ce3 = new L.Control.MiniMap(
+                tile_layer_9af7cd2f30ecb27aa4e8cfacbe27c0c0,
+                {
+  "position": "bottomleft",
+  "width": 150,
+  "height": 150,
+  "collapsedWidth": 25,
+  "collapsedHeight": 25,
+  "zoomLevelOffset": -5,
+  "centerFixed": false,
+  "zoomAnimation": false,
+  "toggleDisplay": true,
+  "autoToggleDisplay": false,
+  "minimized": false,
+}
+            );
+            map_e881cd4f0b58de29c639dc46e05130d4.addControl(mini_map_8e77faa1571a4b05fbf7f4777fc21ce3);
+        
+    
+            L.control.fullscreen(
+                {
+  "position": "topleft",
+  "title": "Pantalla completa",
+  "titleCancel": "Salir",
+  "forceSeparateButton": false,
+}
+            ).addTo(map_e881cd4f0b58de29c639dc46e05130d4);
+        
+</script>
+</html>
