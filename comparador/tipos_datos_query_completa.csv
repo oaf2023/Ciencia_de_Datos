@@ -1,0 +1,6 @@
+columna_resultado,tipo_sql_server,tipo_snowflake,tabla_origen,columna_origen,nullable,longitud,precision,escala,expresion_en_query
+Rebate,bit,BOOLEAN,movGC_vtDocumentoVtaCab,eRebate,YES,,,,CASE WHEN A.eRebate = 1 THEN 'SI' ELSE 'NO' END
+Rebate Fact.,bit,BOOLEAN,movGC_vtDocumentoVtaCab,eRebateFacturado,YES,,,,"CASE WHEN ISNULL(A.eRebateFacturado, 0) = 1 THEN 'SI' ELSE 'NO' END"
+Estado Documento,varchar(50),STRING,maeGC_cfEstado,dEstado,NO,50,,,B.dEstado
+Estado Anulado,char(3),STRING,movGC_vtDocumentoVtaCab,eDocumentoVtaCab,NO,3,,,CASE WHEN A.eDocumentoVtaCab = 'ANL' THEN 'SI' ELSE 'NO' END
+Tipo,varchar(50),STRING,maeGC_cfTipoDocumento,dTipoDocumento,NO,50,,,RTRIM(C.dTipoDocumento)

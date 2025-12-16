@@ -1,0 +1,12 @@
+tabla,total_columnas,columnas_string,columnas_numericas,columnas_fecha,columnas_bit
+movGC_vtDocumentoVtaCab,0,0,0,0,0
+movGC_vtDocumentoVtaDet,0,0,0,0,0
+movGC_DocumentoxDistribucion,20,10,8,2,0
+maeGC_cfEstado,0,0,0,0,0
+maeGC_cfTipoDocumento,0,0,0,0,0
+maeGC_cfConcepto,0,0,0,0,0
+maeGC_Producto,47,14,27,2,4
+maeGC_ProductoEquiv,5,5,0,0,0
+maeGC_Marca,6,4,0,2,0
+RM00101,103,51,47,5,0
+RM00201,60,13,45,2,0

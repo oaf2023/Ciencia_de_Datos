@@ -1,0 +1,33 @@
+columna_query,tabla_origen,columna_origen,tipo_sql_server,tipo_snowflake,nullable
+Rebate,movGC_vtDocumentoVtaCab,eRebate,NO_ENCONTRADO,STRING,YES
+Rebate Fact.,movGC_vtDocumentoVtaCab,eRebateFacturado,NO_ENCONTRADO,STRING,YES
+Estado Anulado,movGC_vtDocumentoVtaCab,eDocumentoVtaCab,NO_ENCONTRADO,STRING,YES
+Codigo,movGC_vtDocumentoVtaCab,cDireccion,NO_ENCONTRADO,STRING,YES
+Direccion,movGC_vtDocumentoVtaCab,dDireccion,NO_ENCONTRADO,STRING,YES
+Serie,movGC_vtDocumentoVtaCab,cSerie,NO_ENCONTRADO,STRING,YES
+Correlativo,movGC_vtDocumentoVtaCab,cCorrelativo,NO_ENCONTRADO,STRING,YES
+Numero Cliente,movGC_vtDocumentoVtaCab,cCliente,NO_ENCONTRADO,STRING,YES
+Nombre Cliente,movGC_vtDocumentoVtaCab,dRazonSocial,NO_ENCONTRADO,STRING,YES
+Fecha Documento,movGC_vtDocumentoVtaCab,fEmision,NO_ENCONTRADO,STRING,YES
+Fecha Entrega,movGC_vtDocumentoVtaCab,fEntregaOrden,NO_ENCONTRADO,STRING,YES
+Doc Anulado,movGC_vtDocumentoVtaCab,cDocumentoVtaAnulacion,NO_ENCONTRADO,STRING,YES
+Doc Origen,movGC_vtDocumentoVtaCab,cDocumentoVtaCabOrg,NO_ENCONTRADO,STRING,YES
+Numero Orden,movGC_vtDocumentoVtaCab,cOrdenCompraCliente,NO_ENCONTRADO,STRING,YES
+Estado Documento,maeGC_cfEstado,dEstado,NO_ENCONTRADO,STRING,YES
+Tipo,maeGC_cfTipoDocumento,dTipoDocumento,NO_ENCONTRADO,STRING,YES
+Concepto,maeGC_cfConcepto,dConcepto,NO_ENCONTRADO,STRING,YES
+Codigo Producto,movGC_vtDocumentoVtaDet,cProducto,NO_ENCONTRADO,STRING,YES
+Nombre Producto,movGC_vtDocumentoVtaDet,dProducto,NO_ENCONTRADO,STRING,YES
+Cantidad,movGC_vtDocumentoVtaDet,nUnidades,NO_ENCONTRADO,STRING,YES
+Precio Total Func,movGC_vtDocumentoVtaDet,iSubTotAjuFun,NO_ENCONTRADO,STRING,YES
+Costo Total,movGC_vtDocumentoVtaDet,iTotCostoFun,NO_ENCONTRADO,STRING,YES
+Canal Total Func,movGC_vtDocumentoVtaDet,iTotCanalAjuFun,NO_ENCONTRADO,STRING,YES
+Descuento Total Func,movGC_vtDocumentoVtaDet,iTotDescAjuFun,NO_ENCONTRADO,STRING,YES
+Costo Unitario Func,movGC_vtDocumentoVtaDet,iCostoPrmFun,NO_ENCONTRADO,STRING,YES
+Categoria,maeGC_Producto,cCategoria,varchar(5),STRING,YES
+EAN,maeGC_ProductoEquiv,cProductoEquiv,char(31),STRING,NO
+Marca,maeGC_Marca,dMarca,varchar(45),STRING,NO
+Clase Cliente,RM00201,CLASDSCR,char(31),STRING,NO
+Cuenta Costo Ventas,movGC_DocumentoxDistribucion,cCuentaHomologada,varchar(80),STRING,NO
+Cuenta Ventas,movGC_DocumentoxDistribucion,cCuentaHomologada,varchar(80),STRING,NO
+Cuenta Descuento,movGC_DocumentoxDistribucion,cCuentaHomologada,varchar(80),STRING,NO

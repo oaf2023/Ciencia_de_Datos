@@ -1,0 +1,33 @@
+columna_query,expresion_en_query,tabla_origen,columna_origen,posicion_en_tabla,encontrado_en_esquema,tipo_dato_base_sql_server,tipo_completo_sql_server,nullable_sql_server,longitud_sql_server,precision_sql_server,escala_sql_server,tipo_snowflake
+Rebate,CASE WHEN A.eRebate = 1 THEN 'SI' ELSE 'NO' END,movGC_vtDocumentoVtaCab,eRebate,N/A,NO,NO_ENCONTRADO,NO_ENCONTRADO,YES,,,,STRING
+Rebate Fact.,"CASE WHEN ISNULL(A.eRebateFacturado, 0) = 1 THEN 'SI' ELSE 'NO' END",movGC_vtDocumentoVtaCab,eRebateFacturado,N/A,NO,NO_ENCONTRADO,NO_ENCONTRADO,YES,,,,STRING
+Estado Anulado,CASE WHEN A.eDocumentoVtaCab = 'ANL' THEN 'SI' ELSE 'NO' END,movGC_vtDocumentoVtaCab,eDocumentoVtaCab,N/A,NO,NO_ENCONTRADO,NO_ENCONTRADO,YES,,,,STRING
+Codigo,RTRIM(A.cDireccion),movGC_vtDocumentoVtaCab,cDireccion,N/A,NO,NO_ENCONTRADO,NO_ENCONTRADO,YES,,,,STRING
+Direccion,RTRIM(A.dDireccion),movGC_vtDocumentoVtaCab,dDireccion,N/A,NO,NO_ENCONTRADO,NO_ENCONTRADO,YES,,,,STRING
+Serie,RTRIM(A.cSerie),movGC_vtDocumentoVtaCab,cSerie,N/A,NO,NO_ENCONTRADO,NO_ENCONTRADO,YES,,,,STRING
+Correlativo,RTRIM(A.cCorrelativo),movGC_vtDocumentoVtaCab,cCorrelativo,N/A,NO,NO_ENCONTRADO,NO_ENCONTRADO,YES,,,,STRING
+Numero Cliente,RTRIM(A.cCliente),movGC_vtDocumentoVtaCab,cCliente,N/A,NO,NO_ENCONTRADO,NO_ENCONTRADO,YES,,,,STRING
+Nombre Cliente,A.dRazonSocial,movGC_vtDocumentoVtaCab,dRazonSocial,N/A,NO,NO_ENCONTRADO,NO_ENCONTRADO,YES,,,,STRING
+Fecha Documento,A.fEmision,movGC_vtDocumentoVtaCab,fEmision,N/A,NO,NO_ENCONTRADO,NO_ENCONTRADO,YES,,,,TIMESTAMP_NTZ
+Fecha Entrega,A.fEntregaOrden,movGC_vtDocumentoVtaCab,fEntregaOrden,N/A,NO,NO_ENCONTRADO,NO_ENCONTRADO,YES,,,,TIMESTAMP_NTZ
+Doc Anulado,"ISNULL(A.cDocumentoVtaAnulacion,'')",movGC_vtDocumentoVtaCab,cDocumentoVtaAnulacion,N/A,NO,NO_ENCONTRADO,NO_ENCONTRADO,YES,,,,STRING
+Doc Origen,"CASE WHEN RTRIM(LTRIM(A.cTipoDocumentoOrg)) = 'OV' THEN LTRIM(RTRIM(ISNULL(A.cDocumentoVtaCabOrg,''))) WHEN A.cTipoDocumento = 'DV' THEN RTRIM(LTRIM(D.cDocumentoVtaCabOrg)) ELSE '' END",movGC_vtDocumentoVtaCab,cDocumentoVtaCabOrg,N/A,NO,NO_ENCONTRADO,NO_ENCONTRADO,YES,,,,STRING
+Numero Orden,RTRIM(LTRIM(A.cOrdenCompraCliente)),movGC_vtDocumentoVtaCab,cOrdenCompraCliente,N/A,NO,NO_ENCONTRADO,NO_ENCONTRADO,YES,,,,STRING
+Estado Documento,B.dEstado,maeGC_cfEstado,dEstado,N/A,NO,NO_ENCONTRADO,NO_ENCONTRADO,YES,,,,STRING
+Tipo,RTRIM(C.dTipoDocumento),maeGC_cfTipoDocumento,dTipoDocumento,N/A,NO,NO_ENCONTRADO,NO_ENCONTRADO,YES,,,,STRING
+Concepto,RTRIM(G.dConcepto),maeGC_cfConcepto,dConcepto,N/A,NO,NO_ENCONTRADO,NO_ENCONTRADO,YES,,,,STRING
+Codigo Producto,RTRIM(D.cProducto),movGC_vtDocumentoVtaDet,cProducto,N/A,NO,NO_ENCONTRADO,NO_ENCONTRADO,YES,,,,STRING
+Nombre Producto,RTRIM(D.dProducto),movGC_vtDocumentoVtaDet,dProducto,N/A,NO,NO_ENCONTRADO,NO_ENCONTRADO,YES,,,,STRING
+Cantidad,CASE WHEN A.eRebate = 1 THEN 0 WHEN A.cTipoDocumento = 'DV' THEN D.nUnidades * -1 ELSE D.nUnidades END,movGC_vtDocumentoVtaDet,nUnidades,N/A,NO,NO_ENCONTRADO,NO_ENCONTRADO,YES,,,,"NUMBER(18,4)"
+Precio Total Func,CASE WHEN A.cTipoDocumento = 'DV' THEN D.iSubTotAjuFun * -1 ELSE D.iSubTotAjuFun END,movGC_vtDocumentoVtaDet,iSubTotAjuFun,N/A,NO,NO_ENCONTRADO,NO_ENCONTRADO,YES,,,,"NUMBER(18,4)"
+Costo Total,CASE WHEN A.cTipoDocumento = 'DV' THEN D.iTotCostoFun * -1 ELSE D.iTotCostoFun END,movGC_vtDocumentoVtaDet,iTotCostoFun,N/A,NO,NO_ENCONTRADO,NO_ENCONTRADO,YES,,,,"NUMBER(18,4)"
+Canal Total Func,CASE WHEN A.cTipoDocumento = 'DV' THEN D.iTotCanalAjuFun * -1 ELSE D.iTotCanalAjuFun END,movGC_vtDocumentoVtaDet,iTotCanalAjuFun,N/A,NO,NO_ENCONTRADO,NO_ENCONTRADO,YES,,,,"NUMBER(18,4)"
+Descuento Total Func,CASE WHEN A.cTipoDocumento = 'DV' THEN D.iTotDescAjuFun * -1 ELSE D.iTotDescAjuFun END,movGC_vtDocumentoVtaDet,iTotDescAjuFun,N/A,NO,NO_ENCONTRADO,NO_ENCONTRADO,YES,,,,"NUMBER(18,4)"
+Costo Unitario Func,D.iCostoPrmFun,movGC_vtDocumentoVtaDet,iCostoPrmFun,N/A,NO,NO_ENCONTRADO,NO_ENCONTRADO,YES,,,,STRING
+Categoria,"ISNULL(NULLIF(N.cCategoria,'NIN'),'')",maeGC_Producto,cCategoria,6,SI,varchar,varchar(5),YES,5,,,STRING
+EAN,RTRIM(X.EAN),maeGC_ProductoEquiv,cProductoEquiv,4,SI,char,char(31),NO,31,,,STRING
+Marca,RTRIM(O.dMarca),maeGC_Marca,dMarca,2,SI,varchar,varchar(45),NO,45,,,STRING
+Clase Cliente,"ISNULL(RTRIM(F.CLASDSCR),'')",RM00201,CLASDSCR,2,SI,char,char(31),NO,31,,,STRING
+Cuenta Costo Ventas,"ISNULL(H.cCuentaHomologada, H2.cCuentaHomologada)",movGC_DocumentoxDistribucion,cCuentaHomologada,7,SI,varchar,varchar(80),NO,80,,,STRING
+Cuenta Ventas,"ISNULL(I.cCuentaHomologada, I2.cCuentaHomologada)",movGC_DocumentoxDistribucion,cCuentaHomologada,7,SI,varchar,varchar(80),NO,80,,,STRING
+Cuenta Descuento,"ISNULL(J.cCuentaHomologada, J2.cCuentaHomologada)",movGC_DocumentoxDistribucion,cCuentaHomologada,7,SI,varchar,varchar(80),NO,80,,,STRING

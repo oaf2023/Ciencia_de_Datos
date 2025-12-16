@@ -1,0 +1,8 @@
+columna_resultado,tabla_origen,columna_origen,tipo_dato_sql_server,nullable,precision,escala,longitud
+Marca,maeGC_Marca,dMarca,varchar(45),NO,,,45
+EAN,maeGC_ProductoEquiv,cProductoEquiv,char(31),NO,,,31
+Categoria,maeGC_Producto,cCategoria,varchar(5),YES,,,5
+Clase Cliente,RM00201,CLASDSCR,char(31),NO,,,31
+Cuenta Costo Ventas,movGC_DocumentoxDistribucion,cCuentaHomologada,varchar(80),NO,,,80
+Cuenta Ventas,movGC_DocumentoxDistribucion,cCuentaHomologada,varchar(80),NO,,,80
+Cuenta Descuento,movGC_DocumentoxDistribucion,cCuentaHomologada,varchar(80),NO,,,80
