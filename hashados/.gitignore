@@ -1,0 +1,58 @@
+# Sistema de Hashing - Archivos Ignorados
+
+# Variables de entorno (PASSWORDS SENSIBLES)
+.env
+
+# Archivos de control y datos
+control/
+*.jsonl
+*.log
+
+# Backups
+backups/
+
+# Reportes de diferencias
+diferencias/
+
+# Cache de Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Documentos temporales de Office
+~$*
+
+# Logs
+*.log
+logs/
+
+# Test outputs
+test_outputs/
+temp/
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+*.ipynb
+
+# Configuraciones locales personalizadas
+config_local.json
+secrets.json
