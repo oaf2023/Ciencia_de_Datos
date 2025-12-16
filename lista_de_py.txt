@@ -1,0 +1,91 @@
+Resumen de archivos (.py y .sql) en el alcance seleccionado
+
+Alcance: root-level .py/.sql, y carpetas `pasajesnowflake/`, `agentes/`, `analisis/`, `scripts_varios/`.
+
+Formato: <ruta> - <resumen corto (1 línea)>
+
+--- PASAJESNOWFLAKE ---
+C:\Ciencia de Datos\pasajesnowflake\run_local_tests.py - Script de pruebas locales para validar funciones de `paso.py` sin Snowflake.
+C:\Ciencia de Datos\pasajesnowflake\replicador_sqlserver_a_snowflake_polars_reglas.py - Replicador desde SQL Server a Snowflake usando Polars y reglas de compatibilidad.
+C:\Ciencia de Datos\pasajesnowflake\replicador_csv_a_snowflake_polars_reglas_uri_revisado.py - Replicador CSV → Snowflake usando Polars y reglas, versión revisada con URIs.
+C:\Ciencia de Datos\pasajesnowflake\paso.py - Orquestador principal de pasaje CSV→Parquet→Snowflake; aplica reglas de compatibilidad y carga por stages (archivo modificado recientemente).
+C:\Ciencia de Datos\pasajesnowflake\pasar_snowflake.py - Utilidades o script auxiliar para interacciones con Snowflake (PUT/COPY/MERGE helpers).
+C:\Ciencia de Datos\pasajesnowflake\pasaje_snowflake.py - Script relacionado con el proceso de pasaje; variantes/auxiliares del replicador.
+
+--- AGENTES ---
+C:\Ciencia de Datos\agentes\main.py - Punto de entrada / orquestador para los agentes (UI o CLI para ejecutar pasajes).
+C:\Ciencia de Datos\agentes\pasaje.py - Módulo con funciones para hacer pasajes de datos (similar a `paso.py` pero con enfoque de agentes).
+C:\Ciencia de Datos\agentes\generar_documentacion_campos_word.py - Genera documentación (Word) de campos/tablas a partir de metadatos.
+C:\Ciencia de Datos\agentes\documento_campo.py - Helpers/POJO para modelar campos y generar documentación.
+C:\Ciencia de Datos\agentes\pasaje0.py - Variante o versión antigua/experimental del pasaje.
+C:\Ciencia de Datos\agentes\replica.py - Lógica para replicar tablas entre orígenes y destinos.
+C:\Ciencia de Datos\agentes\ver.py - Script de verificación/visualización de metadatos o resultados.
+C:\Ciencia de Datos\agentes\sc_gd000.py - Script específico (posible configuración o herramienta interna para gobierno de datos).
+C:\Ciencia de Datos\agentes\replica_new.py - Nueva versión del replicador con mejoras.
+C:\Ciencia de Datos\agentes\replicar_tablas_sqlserver_a_snowflake.py - Replicación específica de SQL Server hacia Snowflake.
+C:\Ciencia de Datos\agentes\crear_base_sqlite_campos_chile.py - Script para crear una base SQLite con metadatos/campos de Chile (local catalog).
+C:\Ciencia de Datos\agentes\conteo_tablas.py - Script para conteo rápido de filas/tablas (auditoría).
+C:\Ciencia de Datos\agentes\compatible.py - Módulo con reglas de compatibilidad y mapeos de tipos.
+C:\Ciencia de Datos\agentes\cargar_multiples_tablas_con_historial.py - Carga batch de múltiples tablas manteniendo historial/versionado.
+C:\Ciencia de Datos\agentes\cargar_campos_chile_a_snowflake.py - Carga metadatos/campos de Chile a Snowflake.
+C:\Ciencia de Datos\agentes\app_gobierno_datos.py - App (posible Streamlit/Flask) para gobierno de datos.
+C:\Ciencia de Datos\agentes\app_crear_vistas.py - App para crear vistas en Snowflake a partir de metadatos.
+
+--- ANALISIS ---
+C:\Ciencia de Datos\analisis\matriz_comparacion_facturacion_multipais_2.py - Análisis / comparación de facturación entre varios países (versión 2).
+C:\Ciencia de Datos\analisis\matriz_comparacion_facturacion_multipais_3.py - Versión 3 del análisis de facturación multi-país.
+C:\Ciencia de Datos\analisis\matriz_comparacion_facturacion_multipais.py - Versión original del análisis comparativo de facturación.
+C:\Ciencia de Datos\analisis\markov_facturacion_snowflake.py - Modelo Markov aplicado a facturación con datos en Snowflake.
+C:\Ciencia de Datos\analisis\markov_facturacion_multi_paises.py - Markov para facturación multi-país.
+C:\Ciencia de Datos\analisis\generar_datos_maestros.py - Generador de datasets maestros o transformaciones para análisis.
+C:\Ciencia de Datos\analisis\configura.py - Configuraciones/constantes usadas por scripts de `analisis/`.
+
+--- SCRIPTS_VARIOS ---
+C:\Ciencia de Datos\scripts_varios\ver_tablas.py - Comandos/funciones para listar/ver tablas en un origen (SQL Server/Snowflake).
+C:\Ciencia de Datos\scripts_varios\verificar_conec.py - Verificador de conexiones a bases de datos.
+C:\Ciencia de Datos\scripts_varios\listar_bases_sqlserver.py - Lista bases en un servidor SQL Server.
+C:\Ciencia de Datos\scripts_varios\listar_bases_min.py - Variante ligera para listar bases.
+C:\Ciencia de Datos\scripts_varios\deepseek_python_20251106_d42d80.py - Script generado por herramienta `deepseek` (búsqueda/analítica automatizada).
+C:\Ciencia de Datos\scripts_varios\deepseek_python_20251106_91ff1e.py - Otra salida de `deepseek` (duplicado/variación).
+
+--- ROOT - archivos .py (nivel raíz) ---
+C:\Ciencia de Datos\__init__.py - Paquete raíz; inicializaciones si se importan como paquete.
+C:\Ciencia de Datos\agrupacion.py - Funciones de agrupación/agregación de datos (nombre sugiere agregados por grupos).
+C:\Ciencia de Datos\analisis.py - Script principal de análisis (posiblemente orquesta otros `analisis/*`).
+C:\Ciencia de Datos\analisis01.py - Variante/experimento del análisis.
+C:\Ciencia de Datos\analisis02.py - Variante/experimento del análisis.
+C:\Ciencia de Datos\analisis03.py - Variante/experimento del análisis.
+C:\Ciencia de Datos\analizar_vista.py - Script para analizar o validar vistas SQL.
+C:\Ciencia de Datos\app_snowflake.py - App/utilidades para interacciones con Snowflake.
+C:\Ciencia de Datos\appfiltrost.py - App o script para filtros (posible UI/Streamlit).
+C:\Ciencia de Datos\arbol.py - Algoritmo de árbol (clasificación/agregación) o utilitario con estructuras arbóreas.
+C:\Ciencia de Datos\arbol01.py - Variante del script `arbol.py`.
+C:\Ciencia de Datos\borrar_todas_tablas.py - Script potencialmente destructivo: borra tablas (verificar antes de ejecutar).
+C:\Ciencia de Datos\conseguimiento.py - Utilidad con nombre de seguimiento/traza (posible typo 'conseguimiento').
+C:\Ciencia de Datos\erp_lectura.py - Lectura/integración con ERP (extracción de datos).
+C:\Ciencia de Datos\filtradograf.py - Filtrado y generación de gráficos/visualizaciones.
+C:\Ciencia de Datos\fraccionar.py - Utilidad para fragmentar datasets (chunking).
+C:\Ciencia de Datos\fraccionar01.py - Variante de `fraccionar.py`.
+C:\Ciencia de Datos\generar_estructura_json.py - Genera JSON de estructura/tablas (metadatos).
+C:\Ciencia de Datos\instalar_dependencias.py - Script para preparar el entorno e instalar dependencias.
+C:\Ciencia de Datos\leersql.py - Helper para leer ficheros .sql y/o ejecutar queries locales.
+C:\Ciencia de Datos\otra_pru.py - Script de pruebas/experimentos.
+C:\Ciencia de Datos\otrapru.py - Script de pruebas/experimentos.
+C:\Ciencia de Datos\otrapru1.py - Otra variante de pruebas.
+C:\Ciencia de Datos\p.py - Utilidad/test rápido (nombre genérico).
+C:\Ciencia de Datos\p1.py - Variante de `p.py`.
+C:\Ciencia de Datos\polars_leer.py - Scripts demostrando lectura con Polars (optimización de I/O).
+C:\Ciencia de Datos\Prueba01_MIT.py - Prueba o ejemplo (posible investigación/PoC).
+C:\Ciencia de Datos\script_analisis_gpcpr.py - Script de análisis específico GPCPR.
+C:\Ciencia de Datos\verversion.py - Muestra versión o metadatos del repo/scripts.
+
+--- ROOT - archivos .sql (nivel raíz) ---
+C:\Ciencia de Datos\nuevo_pipeline.sql - DDL/queries para crear pipeline o vistas (revisar antes de ejecutar).
+C:\Ciencia de Datos\SQLQuery_funciona.sql - Query SQL de referencia que funciona (ejemplo).
+C:\Ciencia de Datos\SQLQuery1.sql - Query SQL adicional.
+
+--- Notas y recomendaciones ---
+- Estos resúmenes son inferidos por nombre y contexto del proyecto; puedo abrir cada archivo y producir un resumen exacto (1-3 líneas) que incluya las funciones principales, imports y cualquier riesgo (credenciales hardcodeadas, sentencias DDL destructivas, llamadas a sistemas externos).
+- Recomendación inmediata: revisar `borrar_todas_tablas.py` y `borrar*`/`DELETE`/`DROP` en scripts SQL antes de ejecutar; revisar `instalar_dependencias.py` y `requirements.txt` para compatibilidades.
+- ¿Deseas que refine cada resumen leyendo el contenido de cada archivo y añada indicadores de riesgo (credenciales, DDL destructivo, shell calls)?
+
