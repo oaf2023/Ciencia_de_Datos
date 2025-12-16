@@ -1,0 +1,19 @@
+{
+  "timestamp_utc": "2025-11-28T19:12:38.520452",
+  "input_glob": "catalogo_clientes_*.csv",
+  "cache": "banderas_cache.json",
+  "archivos_entrada": [
+    "C:\\Ciencia de Datos\\back\\catalogo_clientes_colombia.csv",
+    "C:\\Ciencia de Datos\\back\\catalogo_clientes_colombia_enriquecido_20251128T023127Z.csv",
+    "C:\\Ciencia de Datos\\back\\catalogo_clientes_ecuador.csv",
+    "C:\\Ciencia de Datos\\back\\catalogo_clientes_peru.csv"
+  ],
+  "archivos_salida": [
+    "C:\\Ciencia de Datos\\back\\catalogo_clientes_colombia_banderas.csv",
+    "C:\\Ciencia de Datos\\back\\catalogo_clientes_colombia_enriquecido_20251128T023127Z_banderas.csv",
+    "C:\\Ciencia de Datos\\back\\catalogo_clientes_ecuador_banderas.csv",
+    "C:\\Ciencia de Datos\\back\\catalogo_clientes_peru_banderas.csv"
+  ],
+  "total_entrada": 4,
+  "total_salida": 4
+}
